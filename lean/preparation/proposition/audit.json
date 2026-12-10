@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At two factors the basis order is 00, 01, 10, 11. The coordinate order stays fixed when forming blocks.",
+      "clause": "tensor-basis",
+      "conclusion": "The bit strings index the standard Kronecker basis of the complex vector space of dimension two to the power n.",
+      "definitions": "Lex orders the bit strings by their first differing coordinate. tensorOp multiplies entries with the same coordinate in both strings.",
+      "dependencies": "Target lines 11–14 give the entrywise Kronecker product. Lex on the matrix indices in lines 21 and 46 supplies the ordering.",
+      "hypotheses": "Every factor is a two-by-two complex matrix in the ordered bit basis. The claim applies at all tensor lengths at least two.",
+      "nonvacuity": "There are four basis vectors already at the smallest included tensor length. The identity factors yield the identity matrix on this basis.",
+      "quantifiers": "For each natural tensor length in the claim, rows and columns range over all functions from Fin n to Fin 2.",
+      "scope_and_credit": "Section 3 uses the n-fold tensor product and the displayed two-factor diagonal in Eq. (50) fixes the same ordering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients are permitted individually and jointly. At either endpoint the corresponding empty tensor power of the identity is implicit.",
+      "clause": "local-torus",
+      "conclusion": "Membership in tloc is equality to the stated sum of tensor terms. The same local diagonal torus supplies the witness in E.",
+      "definitions": "The diagonal factor Z has entries 1 and −1. Multiplying it by the imaginary unit and the real coefficient produces the local skew-Hermitian diagonal term.",
+      "dependencies": "The tloc definition uses qubitZ and tensorOp from Target lines 8–14, with a real-to-complex coercion and complex scalar multiplication.",
+      "hypotheses": "Each term places that diagonal factor in one position and the identity in every other position. The sum runs over all n positions.",
+      "nonvacuity": "Taking every coefficient zero yields the zero element. A coefficient equal to one at a single position gives a nonzero diagonal element.",
+      "quantifiers": "For every length in the claim, a torus element is specified by an independently chosen real coefficient at each factor.",
+      "scope_and_credit": "Corollary 3.3 identifies the local diagonal torus. The proof of Lemma 3.5 displays these tensor terms and identifies their positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix belongs because it satisfies the equation with Δ = 0 and φ = 1. The exclusion applies to the frequency.",
+      "clause": "root-space-union",
+      "conclusion": "Any matrix satisfying such an eigen-equation belongs to E and is included among the matrices quantified over in the conjecture.",
+      "definitions": "The bracket is the ordered commutator ΔA − AΔ. E is the union of the associated eigenspaces at iφ as Δ and φ vary.",
+      "dependencies": "Lines 39–44 supply tloc and the commutator with ordinary matrix multiplication. Complex.I times the coerced real acts by scalar multiplication.",
+      "hypotheses": "The frequency is real and nonzero. The torus element belongs to the local diagonal algebra and the displayed scalar equation must hold.",
+      "nonvacuity": "A matrix unit from first bit 0 to first bit 1 with all other bits fixed has frequency −2 for the first local diagonal term.",
+      "quantifiers": "For each complex matrix, membership requires existence of a torus element and existence of a nonzero real frequency. Both witnesses may depend on the matrix.",
+      "scope_and_credit": "Lemma 2.14 defines the eigenspaces. The union on p. 15 uses nonzero frequencies, and Eq. (40) specializes the condition to the local torus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last factors follow the same four choices. The construction applies in particular to the boundary case n = 2.",
+      "clause": "local-signed-factors",
+      "conclusion": "PiLoc consists exactly of the resulting Kronecker products, so every such product is a signed permutation of the fixed basis.",
+      "definitions": "The local choices are I₂, −I₂, J, and −J. The top-right and bottom-left entries of J are 1 and −1, respectively.",
+      "dependencies": "physicalJ2 gives the real entries. J, tensorOp and PiLoc in Target lines 5–22 provide the cast, tensor and membership conditions.",
+      "hypotheses": "Every witness factor has complex two-by-two matrix type. The displayed real matrix J is mapped into that type entry by entry.",
+      "nonvacuity": "Choosing the identity in each slot supplies the identity element. Choosing J in one slot supplies a local signed flip.",
+      "quantifiers": "A member is witnessed by a tuple of n factors and the four-element restriction holds at every position.",
+      "scope_and_credit": "Equation (51) on p. 26 gives the four signed options. The continuation on p. 27 specifies their range of positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2, the sole adjacent pair carries exactly Pout. At a pair touching an endpoint, the corresponding extra identity tensor is empty.",
+      "clause": "outer-generators",
+      "conclusion": "PiOut is the subgroup of invertible matrices generated by these signed swaps, including their inverses and products.",
+      "definitions": "Pout fixes basis coordinates 00 and 11 and exchanges 01 with 10 using the two opposite signs in the displayed matrix.",
+      "dependencies": "Lines 18–34 use finProdFinEquiv for pair indices, identity entries off the pair, and Subgroup.closure on the generators as invertible matrices.",
+      "hypotheses": "A generator acts by Pout on the selected consecutive pair and by identity on the remaining factors. The result is an invertible signed permutation matrix.",
+      "nonvacuity": "The subgroup contains identity by closure and includes the stated signed swap at every allowed adjacent position.",
+      "quantifiers": "All adjacent pairs are available as generator positions. The one-based index satisfies 1 ≤ k < n and corresponds to Lean Fin (n − 1).",
+      "scope_and_credit": "The signed four-by-four matrix is printed on p. 26. Conjecture 3.6 continues on p. 27 with all positions in the tensor product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both constituent sets contain identity. Taking either factor equal to identity realizes each family inside the product set.",
+      "clause": "ordered-extended-product",
+      "conclusion": "The ordered product is precisely the allowable matrix in the similarity clause and has an ordinary inverse.",
+      "definitions": "PiEx is the set of ordinary matrix products p q, with the local signed permutation on the left and the outer element on the right.",
+      "dependencies": "The PiEx body in lines 36–37 uses PiLoc and PiOut from the preceding definitions. It requires the displayed product equality.",
+      "hypotheses": "Both factors are signed permutation matrices and are invertible. The element q is represented as a unit and coerced to a matrix for multiplication.",
+      "nonvacuity": "The pair of identities witnesses membership of the identity in PiEx at every allowed n.",
+      "quantifiers": "Membership of a conjugator is witnessed by one p in PiLoc and one q in PiOut at the same tensor length as the input matrix.",
+      "scope_and_credit": "Conjecture 3.6 explicitly gives the product in that order on p. 26. The fixed proposition is the sufficiency claim of that conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant block index witnesses the zero matrix. A nonzero entry inside a diagonal block violates the successor equation.",
+      "clause": "contiguous-block-shift",
+      "conclusion": "The occupied fibers produce square diagonal blocks along the fixed order, and only the first block subdiagonal can be nonzero. Conversely, the consecutive indices of any such partition give a witness.",
+      "definitions": "A monotone natural-valued block index has contiguous fibers. Ranking its finitely many occupied labels compresses gaps while preserving every difference of one enforced at nonzero entries.",
+      "dependencies": "Lines 46–47 quantify Monotone β on Lex indices and use the same map for both rows and columns. The predecessor relation uses natural-number addition.",
+      "hypotheses": "For a nonzero entry, its row block must be exactly the successor of its column block. Zero entries impose no condition.",
+      "nonvacuity": "A single entry from an earlier column to a later row can lie in the first block subdiagonal using a two-block partition between them.",
+      "quantifiers": "There exists a block index on the whole ordered basis. The entry test then applies to every row and every column.",
+      "scope_and_credit": "Corollary 2.19 defines square diagonal blocks and the constraint k = l + 1. The finite block-index encoding expresses exactly this matrix form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound includes the paper’s two-factor case. The three-factor case is also in scope, so a failure for every P at one such input negates the proposition.",
+      "clause": "universal-similarity",
+      "conclusion": "The frozen proposition asserts existence of a block-shift conjugate for every eligible input. The positive formulation permits a proof or the negation of the entire universal claim.",
+      "definitions": "The output is P times A times the inverse of P, expressed as conjugation in the same Kronecker order in which block form is tested.",
+      "dependencies": "The target invokes E, PiEx and IsBlockShift directly. Invertibility of permitted products gives the ordinary inverse meaning to the matrix inverse in Lean.",
+      "hypotheses": "Complex matrices, the local root-space condition and the restriction to the prescribed product set supply the exact domain and conjugator requirements.",
+      "nonvacuity": "Zero is an eligible input solved by the identity, and the root-space condition also admits nonzero matrices. The cited three-factor witness is a nonzero eligible input.",
+      "quantifiers": "The order is for every n at least two and every A in E at that length, there exists a permitted P. The witness P may depend on both n and A.",
+      "scope_and_credit": "Dirr, Helmke, Kleinsteuber and Schulte-Herbrüggen posed the sufficiency conjecture. TrureTuring’s pinned result supplies the three-factor refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "591f8fd28a23658e5746b1297e26c69105a9725cd299d0896aa0bce58f7c2f46",
+  "repository": "lean4human/L4H-20261210-083842-CE43-DHKSConjecture36ExtendedLocalBlockShift",
+  "reviewer_operation": "site-review-xQ9D4ZxRPkKYxznlodVQl0vLOhQeu9Mlw8hGnWtzIno",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight source clauses cover the entire positive obligation of Conjecture 3.6 at pp. 26–27 and the definitions it invokes. The frozen README and Target preserve all indices, hypotheses, product order, generator signs, conjugation direction and the required block form. The two-factor computations and the separate minimum-group question supply context and retain their own paper coordinates.",
+  "source_digest": "8937704f245639c1f239d01d4d8fdc745e0a18cc3ecca964779b9ae92db6ae76",
+  "target_id": "proposition"
+}
