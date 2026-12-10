@@ -24,6 +24,30 @@
           "value": "该猜想询问一类指定的带符号置换是否足以完成圆盘形局部 C-数值域所涉及的块移位化简。解决此题可以确定局部带符号翻转及相邻因子带符号交换在此化简中的适用范围。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound includes two factors and gives exactly one adjacent outer generator at that length. The zero matrix is included because the unit nonzero frequency satisfies the equation with the zero torus element.",
+        "correspondence": {
+          "conclusion": "One allowed P is required for each A. The matrix P A P inverse must have its nonzero entries in successor row blocks in the fixed basis order.",
+          "correspondence": "The proof obligation preserves the quantifier order and uses the printed matrices and their displayed product. Contiguous square blocks and the monotone index are equivalent by ranking occupied labels.",
+          "definitions": "The anchors cover the Kronecker basis, real diagonal torus coefficients, nonzero-frequency commutator eigenspaces, all signed local factors, adjacent signed swaps, the ordered product and the block-index criterion.",
+          "hypotheses": "The tensor length ranges over every n at least two. The input is an arbitrary complex matrix in the local torus union, with existentials for the torus element and nonzero real frequency.",
+          "reviewer": "site-review-xQ9D4ZxRPkKYxznlodVQl0vLOhQeu9Mlw8hGnWtzIno",
+          "scope": "The frozen proposition captures the sufficiency claim in Conjecture 3.6. The smallest sufficient group question on p. 26 and the associated minimality expectation in Remark 2(a) on p. 27 have separate source coordinates.",
+          "source_statement": "Conjecture 3.6 of arXiv:math-ph/0702005v1, pp. 26–27, asks whether every element of E for the local torus is block-shift similar via a member of the displayed extended product."
+        },
+        "dependencies": "The target uses Mathlib matrix multiplication, scalar action, inverse, tensor-entry products, lexicographic order and subgroup closure. Its positive obligation is stated independently of the pinned TrureTuring refutation.",
+        "domains": "The index type is the lexicographic order on n-bit strings, the matrix entries are complex, the torus coefficients and frequency are real, and the block labels are natural numbers.",
+        "evidence": {
+          "audit_sha256": "8922da256dc5a3de3b122bb90b406eb5743518c78107f1ebb5285e72ab5fe8e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "591f8fd28a23658e5746b1297e26c69105a9725cd299d0896aa0bce58f7c2f46"
+        },
+        "nonvacuity": "The identity belongs to the product set. A nonzero single-entry matrix connecting opposite first bits is an eligible root-space input under the first diagonal torus term.",
+        "preparer": "site-publication-629840b6c29911a548a6d06a444e6a4ac97b2439",
+        "reviewer": "site-review-xQ9D4ZxRPkKYxznlodVQl0vLOhQeu9Mlw8hGnWtzIno",
+        "source_sha256": "8937704f245639c1f239d01d4d8fdc745e0a18cc3ecca964779b9ae92db6ae76",
+        "target_digest": "d2d8476f3ceeccfb326462b3e0407ee8d16d4c4a895e06484be6f875ba7cd49d"
+      },
       "source": {
         "authors": [
           "G. Dirr",
@@ -37,7 +61,7 @@
         "revision": "629840b6c29911a548a6d06a444e6a4ac97b2439",
         "sha256": "8937704f245639c1f239d01d4d8fdc745e0a18cc3ecca964779b9ae92db6ae76"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d2d8476f3ceeccfb326462b3e0407ee8d16d4c4a895e06484be6f875ba7cd49d"
     }
   }
