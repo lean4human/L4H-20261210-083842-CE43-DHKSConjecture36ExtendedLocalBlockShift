@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083842-CE43-DHKSConjecture36ExtendedLocalBlockShift",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following conjecture. For every integer $n\\ge 2$, every matrix $A\\in E(\\mathfrak{t}_{\\mathrm{loc}})$ is similar to a block-shift matrix by an element of the extended local permutation set $\\Pi_{\\mathrm{loc}}^{\\mathrm{ex}}=\\Pi_{\\mathrm{loc}}\\Pi_{\\mathrm{out}}$. More explicitly,\n$$\n\\forall n\\ge 2,\\quad \\forall A\\in E(\\mathfrak{t}_{\\mathrm{loc}}),\\quad \\exists P\\in\\Pi_{\\mathrm{loc}}^{\\mathrm{ex}}\\ \\text{such that }PAP^{-1}\\text{ is block-shift}.\n$$\nThe block-shift condition is imposed in the fixed Kronecker basis order. The definitions of the torus, the root-space union, the allowed signed permutations and block-shift form are given below.",
+          "title": "Dirr–Helmke–Kleinsteuber–Schulte-Herbrüggen Conjecture 3.6 on extended local block-shift similarity",
+          "value": "The conjecture asks whether a prescribed restricted family of signed permutations suffices for the block-shift reduction underlying circular local C-numerical ranges. A resolution determines the limits of this reduction by local signed flips and adjacent signed swaps."
+        },
+        "zh": {
+          "statement": "证明或否证下列猜想。对每个整数 $n\\ge 2$，任意矩阵 $A\\in E(\\mathfrak{t}_{\\mathrm{loc}})$ 均可通过扩展局部置换集合 $\\Pi_{\\mathrm{loc}}^{\\mathrm{ex}}=\\Pi_{\\mathrm{loc}}\\Pi_{\\mathrm{out}}$ 中的元素相似变换为块移位矩阵。即对每个 $n\\ge 2$，\n$$\n\\forall A\\in E(\\mathfrak{t}_{\\mathrm{loc}}),\\quad \\exists P\\in\\Pi_{\\mathrm{loc}}^{\\mathrm{ex}},\\quad PAP^{-1}\\text{ 为块移位矩阵}.\n$$\n块移位条件在固定的克罗内克积基底顺序下成立。环面李代数、根空间之并、允许的带符号置换及块移位形式的定义如下。",
+          "title": "Dirr–Helmke–Kleinsteuber–Schulte-Herbrüggen 关于扩展局部置换与块移位相似的猜想 3.6",
+          "value": "该猜想询问一类指定的带符号置换是否足以完成圆盘形局部 C-数值域所涉及的块移位化简。解决此题可以确定局部带符号翻转及相邻因子带符号交换在此化简中的适用范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "G. Dirr",
+          "U. Helmke",
+          "M. Kleinsteuber",
+          "Th. Schulte-Herbrüggen"
+        ],
+        "locator": "arXiv:math-ph/0702005v1, Conjecture 3.6, pp. 26–27 (PDF pp. 26–27), including Eq. (51) and the adjacent generators on p. 27. The block-shift definition is Corollary 2.19 on p. 15. The set E(t) is defined on p. 15 and specialized by Corollary 3.3 and Lemma 3.5 on pp. 21–22.",
+        "path": "README.md",
+        "prior_credit": "Dirr, Helmke, Kleinsteuber and Schulte-Herbrüggen posed Conjecture 3.6 in the 2007 preprint and exhibited the two-qubit block forms in Cases 1–16, pp. 24–26. Their Corollary 2.19 concerns unrestricted unitary similarity. TrureTuring at 1161e97e2525bf5f234321685d4420c8c52f30a4, D5.S3.Quantum.Information.LocalPermutationBlockShiftRefutation.result, refutes the conjecture for three qubits by exhibiting a local-torus root-space matrix for which every allowed product fails the block-shift condition. The source archive credits this refutation to the fixed result (issue #14776).",
+        "revision": "629840b6c29911a548a6d06a444e6a4ac97b2439",
+        "sha256": "8937704f245639c1f239d01d4d8fdc745e0a18cc3ecca964779b9ae92db6ae76"
+      },
+      "state": "preparing",
+      "target_digest": "d2d8476f3ceeccfb326462b3e0407ee8d16d4c4a895e06484be6f875ba7cd49d"
+    }
+  }
 }
